@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.motodash",
+      "sha256_cert_fingerprints": [
+        "29:6E:01:4B:9F:64:E6:07:25:D3:B0:6D:62:5F:9E:D1:0C:E8:E1:B3:83:57:BC:B1:D5:A4:F8:6C:E4:0B:48:2D"
+      ]
+    }
+  }
+]
