@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<!-- Nothing is loaded from anywhere: the invite in the link stays on this phone. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Join a MotoDash group ride</title>
+<style>
+  body { margin: 0; background: #0b0d10; color: #fff; font: 17px/1.45 system-ui, sans-serif; }
+  main { max-width: 32rem; margin: 0 auto; padding: 28px 20px; }
+  h1 { color: #ffb300; font-size: 1.6rem; margin: 0 0 12px; }
+  p { color: #c9cdd3; }
+  a.button, button { display: block; width: 100%; box-sizing: border-box; margin: 16px 0; padding: 16px;
+    border: 0; border-radius: 16px; background: #ffb300; color: #000; font: 700 1.15rem system-ui, sans-serif;
+    text-align: center; text-decoration: none; }
+  button.secondary { background: #262a31; color: #fff; font-weight: 600; }
+  .hidden { display: none; }
+  .note { font-size: 0.95rem; color: #9aa0a6; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Join a MotoDash group ride</h1>
+  <div id="ok" class="hidden">
+    <p>You were invited to a group ride. While you ride, the riders in the group see each other on the map.</p>
+    <a id="open" class="button" href="#">Open in MotoDash</a>
+    <p class="note">Nothing happens? Install MotoDash on this phone first (ask whoever invited you for the app),
+      then open the invite again. Or copy the link and paste it in MotoDash under Group rides.</p>
+    <button id="copy" class="secondary" type="button">Copy the invite link</button>
+    <p class="note">The invite works for 24 hours.</p>
+  </div>
+  <div id="bad" class="hidden">
+    <p>This invite link is incomplete. Ask for a new one.</p>
+  </div>
+</main>
+<script>
+  // The invite is the part after "#": browsers never send it to this site.
+  var invite = location.hash.slice(1);
+  if (/^[A-Za-z0-9_-]{22}$/.test(invite)) {
+    document.getElementById("ok").className = "";
+    // Opens MotoDash with the invite even where Android hasn't linked this site to the app.
+    document.getElementById("open").href = "intent://" + location.host + "/join?t=" + invite +
+      "#Intent;scheme=https;package=com.motodash;end";
+    document.getElementById("copy").onclick = function () {
+      var b = this;
+      navigator.clipboard.writeText(location.href).then(function () { b.textContent = "Copied"; },
+        function () { b.textContent = "Couldn't copy: copy the address from the browser"; });
+    };
+  } else {
+    document.getElementById("bad").className = "";
+  }
+</script>
+</body>
+</html>
